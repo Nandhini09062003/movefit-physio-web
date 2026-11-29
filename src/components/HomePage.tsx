@@ -592,7 +592,7 @@ export const HomePage: React.FC = () => {
               <div className="reach-us-details">
                 <div>
                   <span className="reach-us-label">Location</span>
-                  <p>1st Floor, Apollo Pharmacy (Opp. to SBI Bank), Vengamedu, Karur - 639006</p>
+                  <p>1st Floor, Apollo Pharmacy (Opp. to SBI Bank), Vengamedu, Karur - 639006.</p>
                 </div>
                 <div>
                   <span className="reach-us-label">Hours</span>
