@@ -1,6 +1,3 @@
-import { initializeApp } from "firebase/app";
-import { getAnalytics, isSupported } from "firebase/analytics";
-
 const firebaseConfig = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
   authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
@@ -11,7 +8,25 @@ const firebaseConfig = {
   measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID,
 };
 
-const app = initializeApp(firebaseConfig);
-export const analyticsPromise = isSupported().then((ok) =>
-  ok ? getAnalytics(app) : null
-);
+const initializeAnalytics = async () => {
+  const [appModule, analyticsModule] = await Promise.all([
+    import("firebase/app"),
+    import("firebase/analytics"),
+  ]);
+  const app = appModule.initializeApp(firebaseConfig);
+  const isAnalyticsSupported = await analyticsModule.isSupported();
+
+  return isAnalyticsSupported ? analyticsModule.getAnalytics(app) : null;
+};
+
+export const analyticsPromise = new Promise<Awaited<ReturnType<typeof initializeAnalytics>>>((resolve, reject) => {
+  const startAnalytics = () => {
+    void initializeAnalytics().then(resolve, reject);
+  };
+
+  if (typeof window.requestIdleCallback === "function") {
+    window.requestIdleCallback(startAnalytics, { timeout: 2000 });
+  } else {
+    window.setTimeout(startAnalytics, 1000);
+  }
+});

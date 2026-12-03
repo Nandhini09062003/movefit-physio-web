@@ -35,7 +35,7 @@ export const animationVariants: Record<AnimationType, { badge: Variants; title: 
   },
   wordWave: {
     badge: { hidden: { opacity: 0, y: -10 }, visible: { opacity: 1, y: 0 } },
-    title: { hidden: { opacity: 0, y: 20, rotate: -3, scaleY: 0.75 }, visible: { opacity: 1, y: 0, rotate: 0, scaleY: 1 } },
+    title: { hidden: { opacity: 1, y: 20, rotate: -3, scaleY: 0.75 }, visible: { opacity: 1, y: 0, rotate: 0, scaleY: 1 } },
     subtitle: { hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } },
   },
   // --- NEW DISTINCT ANIMATIONS ---
